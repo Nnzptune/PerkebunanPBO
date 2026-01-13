@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Laporan_produk" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d1e2f3a4-b5c6-7890-abcd-667788990011">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT `id_tanaman`, `id_petani`, `tanggal`, `kegiatan`
+            FROM `pemeliharaan`]]>
+	</queryString>
+	<field name="id_tanaman" class="java.lang.String"/>
+	<field name="id_petani" class="java.lang.String"/>
+	<field name="tanggal" class="java.lang.String"/>
+	<field name="kegiatan" class="java.lang.String"/>
+	<title>
+		<band height="30">
+			<staticText>
+				<reportElement x="0" y="0" width="555" height="30" uuid="72a3b3ca-b513-465b-978c-32b47539c333"/>
+				<textElement textAlignment="Center">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LAPORAN PEMELIHARAAN]]></text>
+			</staticText>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="20">
+			<staticText>
+				<reportElement x="0" y="0" width="80" height="20" uuid="734398c5-cf81-427b-b3a6-2cc0bf425444"/>
+				<text><![CDATA[ID Tanaman]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="0" width="200" height="20" uuid="6051f727-7c95-48af-b0a2-1f07927dfadb"/>
+				<text><![CDATA[ID Petani]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="280" y="0" width="100" height="20" uuid="dbd17943-c657-435b-8f02-922ad28e975a"/>
+				<text><![CDATA[Tanggal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="380" y="0" width="175" height="20" uuid="a92266c1-dbd3-4dff-940a-1d397811cf3d"/>
+				<text><![CDATA[Kegiatan]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<textField>
+				<reportElement x="0" y="0" width="80" height="20" uuid="8d1b84aa-7f5f-4a8b-a361-b12352b43570"/>
+				<textFieldExpression><![CDATA[$F{id_tanaman}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="80" y="0" width="200" height="20" uuid="9ffd48dd-544f-4af8-98b7-1b8548074eef"/>
+				<textFieldExpression><![CDATA[$F{id_petani}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="280" y="0" width="100" height="20" uuid="d4422b6a-abd1-407c-94b8-2a8976407fd5"/>
+				<textFieldExpression><![CDATA[$F{tanggal}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="380" y="0" width="175" height="20" uuid="ccff7635-7131-4e2d-b34a-1698b42b484f"/>
+				<textFieldExpression><![CDATA[$F{kegiatan}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
